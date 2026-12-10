@@ -97,6 +97,8 @@ export default {
         return '/collections/11331942';
       case 'side_quest_eterna3d_expo':
         return '/collections/11331935';
+      case 'side_quest_eterna_hard':
+        return '/challenges/16598908';
       default:
         return null;
     }
@@ -125,6 +127,8 @@ export default {
         return '/collections/11331942';
       case 'side_quest_eterna3d_expo':
         return '/collections/11331935';
+      case 'side_quest_eterna_hard':
+        return '/challenges/16598908';
       default:
         return null;
     }

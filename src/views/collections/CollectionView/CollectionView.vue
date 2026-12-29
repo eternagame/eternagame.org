@@ -31,7 +31,7 @@
         :key="puzzle.id"
         :nid="puzzle.id"
         v-bind="puzzle"
-        :cleared="puzzleCleared(puzzle.id)"
+        :cleared="clearedIds.has(puzzle.id)"
         :madeByPlayer="puzzle['made-by-player'] !== '0'"
       />
     </Gallery>
@@ -66,10 +66,10 @@
           <li>
             <img
               src="@/assets/noun_puzzle.svg"
-              alt="number of puzzles"
+              alt="Puzzles cleared / total"
               class="icon"
             />
-            {{ puzzles.length }}
+            {{ clearedCount }}/{{ puzzles.length }}
           </li>
           <div v-if="editRights">
             <li>
@@ -143,13 +143,21 @@
       if (this.collection.username === this.$vxm.user.username) {
         this.editRights = true;
       }
+      if (!this.puzzles.length) {
+        this.cleared = [];
+        return;
+      }
       this.cleared = (
         await this.$http.get(`/get/?type=puzzle&nid=${this.puzzles[0].id}`)
       ).data.data?.cleared ?? [];
     }
 
-    puzzleCleared(id: string) {
-      return this.cleared.map((puzzle) => puzzle.id).includes(id);
+    get clearedIds() {
+      return new Set(this.cleared.map((puzzle) => puzzle.id));
+    }
+
+    get clearedCount() {
+      return this.puzzles.filter((puzzle) => this.clearedIds.has(puzzle.id)).length;
     }
   }
 </script>

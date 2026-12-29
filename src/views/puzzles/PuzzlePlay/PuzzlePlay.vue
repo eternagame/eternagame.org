@@ -11,7 +11,7 @@
 <script lang="ts">
   import { Component, Vue, Watch } from 'vue-property-decorator';
   import { PuzzleResponse } from '@/types/common-types';
-  import {z} from 'zod';
+  import {z} from 'zod/v3';
 
   const eventSchema = z.union([
     z.object({

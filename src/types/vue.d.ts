@@ -11,6 +11,7 @@ import createUserStore from '../store/user.vuex';
 import createPaginationStore from '../store/pagination.vuex';
 import createMobilStore from '../store/mobile.vuex';
 import createFetchDataStore from '../store/FetchData.vuex';
+import createChatStore from '../store/chat.vuex';
 
 export interface VXM {
   user: ProxyWatchers & InstanceType<ReturnType<typeof createUserStore>>;
@@ -18,6 +19,7 @@ export interface VXM {
   fetchData: ProxyWatchers & InstanceType<ReturnType<typeof createFetchDataStore>>;
   pagination: ProxyWatchers & InstanceType<ReturnType<typeof createPaginationStore>>;
   notifications: ProxyWatchers & InstanceType<ReturnType<typeof createNotificationStore>>;
+  chat: ProxyWatchers & InstanceType<ReturnType<typeof createChatStore>>
 }
 
 declare module 'vue/types/options' {

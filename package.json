@@ -30,7 +30,7 @@
     "@fullcalendar/timegrid": "^5.11.5",
     "@fullcalendar/vue": "^5.11.5",
     "altcha-lib": "^1.4.1",
-    "axios": "^1.18.1",
+    "axios": "^1.23.0",
     "bootstrap": "^4.5.3",
     "bootstrap-vue": "^2.23.1",
     "core-js": "^3.49.0",
@@ -39,7 +39,6 @@
     "eslint-config-prettier": "^8.10.2",
     "in-browser-language": "^1.0.3",
     "jquery": "^3.7.1",
-    "jsdom": "^16.7.0",
     "localforage": "^1.10.0",
     "lodash": "^4.18.1",
     "lodash.debounce": "^4.0.8",
@@ -50,7 +49,7 @@
     "tiptap": "^1.32.2",
     "tiptap-extensions": "^1.35.2",
     "v-calendar": "^2.4.2",
-    "vue": "^2.6.13",
+    "vue": "^2.7.16",
     "vue-awesome-swiper": "^4.1.1",
     "vue-bootstrap-breakpoint-indicator": "^2.0.2",
     "vue-bootstrap-typeahead": "^0.2.6",
@@ -73,7 +72,7 @@
     "vuex-class-component": "^2.3.6",
     "vuex-router-sync": "^5.0.0",
     "webpack-hot-middleware": "^2.26.1",
-    "zod": "^3.25.76",
+    "zod": "^4.6.7",
     "zxcvbn": "^4.4.2"
   },
   "devDependencies": {
@@ -105,6 +104,7 @@
     "eslint-plugin-vuejs-accessibility": "^1.2.0",
     "http-proxy-middleware": "^2.0.10",
     "jest": "^27.5.1",
+    "jsdom": "^16.7.0",
     "lint-staged": "^17.0.5",
     "patch-package": "^8.0.1",
     "prettier-eslint": "^15.0.1",
@@ -114,7 +114,7 @@
     "typescript": "~4.7.4",
     "vue-svg-loader": "^0.16.0",
     "vue-template-compiler": "^2.7.16",
-    "webpack-dev-middleware": "^5.3.4",
+    "webpack-dev-middleware": "^8.9.1",
     "webpack-node-externals": "^3.0.0"
   },
   "overrides": {
@@ -134,5 +134,14 @@
     "*.{js,vue,ts}": [
       "vue-cli-service lint"
     ]
+  },
+  "allowScripts": {
+    "@fortawesome/fontawesome-free": false,
+    "@parcel/watcher@2.5.6": true,
+    "bootstrap-vue": false,
+    "core-js": false,
+    "scrollreveal": false,
+    "vue-demi@0.14.10": true,
+    "yorkie@2.0.0": true
   }
 }

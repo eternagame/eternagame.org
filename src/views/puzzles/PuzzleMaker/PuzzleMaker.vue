@@ -10,7 +10,7 @@
 
 <script lang="ts">
   import { Component, Vue } from 'vue-property-decorator';
-  import {z} from 'zod';
+  import {z} from 'zod/v3';
 
   const eventSchema = z.object({
     type: z.literal('navigate'),

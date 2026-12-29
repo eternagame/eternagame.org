@@ -28,7 +28,7 @@
 
 <script lang="ts">
   import { Component, Mixins, Ref } from 'vue-property-decorator';
-  import {z} from 'zod';
+  import {z} from 'zod/v3';
   import FetchMixin from '@/mixins/FetchMixin';
   import { PuzzleResponse } from '@/types/common-types';
 

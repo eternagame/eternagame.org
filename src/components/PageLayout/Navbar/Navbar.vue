@@ -19,6 +19,12 @@
             class="toggler d-inline-block d-lg-none"
             alt="Open menu"
           />
+          <eterna-chat
+            :username.prop="$vxm.user.username ?? ''" :uid.prop="`${$vxm.user.uid ?? 0}`" :appContext.prop="'web'"
+            :defaultX.prop="windowSize.width - 400 - 30" :defaultY.prop="windowSize.height - 350 - 30"
+            :defaultWidth.prop="400" :defaultHeight.prop="350"
+            v-if="$vxm.chat.showChat"
+          />
         </div>
         <MobileSidebar :show.sync="showSidebar">
           <SidebarMenuContent :menu="menu" />
@@ -50,6 +56,13 @@
     showSidebar = false;
 
     @Ref() sidebar!: MobileSidebar;
+
+    get windowSize() {
+      return {
+        width: window.innerWidth,
+        height: window.innerHeight
+      };
+    }
 
     get loggedIn() {
       return this.$vxm.user.loggedIn;

@@ -12,13 +12,6 @@
         {{ $t('nav-bar:chat') }}
       </span>
     </div>
-
-    <eterna-chat
-      :username.prop="$vxm.user.username ?? ''" :uid.prop="`${$vxm.user.uid ?? 0}`" :appContext.prop="'web'"
-      :defaultX.prop="windowSize.width - 400 - 30" :defaultY.prop="windowSize.height - 350 - 30"
-      :defaultWidth.prop="400" :defaultHeight.prop="350"
-      v-if="show"
-    />
   </li>
 </template>
 <script lang="ts">
@@ -34,17 +27,8 @@
   export default class ChatIcon extends Vue {
     @Prop({ default: false }) readonly isInSideBar!: boolean;
 
-    show: boolean = false;
-
     goToChat() {
-      this.show = !this.show;
-    }
-
-    get windowSize() {
-      return {
-        width: window.innerWidth,
-        height: window.innerHeight
-      };
+      this.$vxm.chat.showChat = !this.$vxm.chat.showChat;
     }
   }
 </script>

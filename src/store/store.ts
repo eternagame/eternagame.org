@@ -8,6 +8,7 @@ import createMobilStore from './mobile.vuex';
 import createFetchDataStore from './FetchData.vuex';
 import createPaginationStore from './pagination.vuex';
 import createNotificationStore from './Notifications.vuex';
+import createChatStore from './chat.vuex';
 
 Vue.use(Vuex);
 
@@ -17,6 +18,7 @@ export default function createStore(axios: AxiosInstance, router: VueRouter) {
   const BoundMobileStore = createMobilStore();
   const BoundFetchDataStore = createFetchDataStore();
   const BoundNotificationsStore = createNotificationStore(axios);
+  const BoundChatStore = createChatStore();
 
   const store = new Vuex.Store({
     modules: {
@@ -25,6 +27,7 @@ export default function createStore(axios: AxiosInstance, router: VueRouter) {
       ...extractVuexModule(BoundPaginationStore),
       ...extractVuexModule(BoundFetchDataStore),
       ...extractVuexModule(BoundNotificationsStore),
+      ...extractVuexModule(BoundChatStore)
     },
   });
 
@@ -33,7 +36,8 @@ export default function createStore(axios: AxiosInstance, router: VueRouter) {
     mobile: createProxy(store, BoundMobileStore),
     pagination: createProxy(store, BoundPaginationStore),
     fetchData: createProxy(store, BoundFetchDataStore),
-    notifications: createProxy(store, BoundNotificationsStore)
+    notifications: createProxy(store, BoundNotificationsStore),
+    chat: createProxy(store, BoundChatStore)
   };
 
   return {

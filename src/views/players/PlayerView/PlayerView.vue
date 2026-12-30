@@ -106,6 +106,7 @@
                     :key="puzzle.id"
                     :nid="puzzle.id"
                     v-bind="puzzle"
+                    :madeByPlayer="puzzle['made-by-player'] === '1'"
                     :is3d="puzzle['has3d'] === '1'"
                   />
                 </template>
@@ -127,6 +128,7 @@
                       :key="puzzle.id"
                       :nid="puzzle.id"
                       v-bind="puzzle"
+                      :madeByPlayer="puzzle['made-by-player'] === '1'"
                       :is3d="puzzle['has3d'] === '1'"
                     />
                   </template>
@@ -149,6 +151,7 @@
                       :key="puzzle.id"
                       :nid="puzzle.id"
                       v-bind="puzzle"
+                      :madeByPlayer="puzzle['made-by-player'] === '1'"
                       :is3d="puzzle['has3d'] === '1'"
                     />
                   </template>
